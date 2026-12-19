@@ -1,9 +1,7 @@
 
 import logging
 import os
-from contextlib import asynccontextmanager
 
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -12,12 +10,6 @@ from app.api.routes.agent import router as agent_router
 from app.api.routes.knowledge import router as knowledge_router
 from app.api.routes.health import router as health_router
 
-from app.database.mongodb import (
-    connect_to_mongodb,
-    close_mongodb_connection,
-)
-
-load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -25,21 +17,6 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    logger.info("NephroAI backend starting up...")
-
-    # Connect MongoDB when FastAPI starts.
-    await connect_to_mongodb()
-
-    try:
-        yield
-    finally:
-        # Close MongoDB when FastAPI shuts down.
-        await close_mongodb_connection()
-        logger.info("NephroAI backend shutting down.")
 
 
 app = FastAPI(
@@ -53,7 +30,6 @@ app = FastAPI(
     docs_url="/api/docs",
     redoc_url="/api/redoc",
     openapi_url="/api/openapi.json",
-    lifespan=lifespan,
 )
 
 
