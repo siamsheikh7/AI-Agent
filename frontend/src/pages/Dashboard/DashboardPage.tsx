@@ -11,6 +11,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { DemoBanner, EmptyState } from '../../components/common/PageHeader';
+import { useWorkspaceSettings } from '../../hooks/useWorkspaceSettings';
 import { getKnowledgeBaseStats } from '../../services/knowledge.service';
 import { getSystemHealth } from '../../services/health.service';
 import type { Activity as ActivityItem } from '../../types';
@@ -23,10 +24,10 @@ const monthlyData = [
   { month: 'Sep', predictions: 55, queries: 115 }, { month: 'Oct', predictions: 68, queries: 139 },
   { month: 'Nov', predictions: 63, queries: 128 }, { month: 'Dec', predictions: 72, queries: 151 },
 ];
-const distribution = [
-  { name: 'CKD indicated', value: 38, color: '#2563EB' },
-  { name: 'Not indicated', value: 49, color: '#38BDF8' },
-  { name: 'Needs review', value: 13, color: '#F59E0B' },
+const distributionData = [
+  { name: 'CKD indicated', value: 38 },
+  { name: 'Not indicated', value: 49 },
+  { name: 'Needs review', value: 13 },
 ];
 const activities: ActivityItem[] = [
   { id: 'DEMO-1048', type: 'CKD prediction', date: 'Nov 21, 2026', time: '10:42 AM', status: 'Completed' },
@@ -46,6 +47,19 @@ const statsMeta = [
 
 function DashboardPage() {
   const navigate = useNavigate();
+  const { theme } = useWorkspaceSettings();
+  const isLight = theme === 'light';
+  const gridColor = isLight ? '#E5E5E5' : '#292929';
+  const tickColor = isLight ? '#737373' : '#A3A3A3';
+  const lineColor = isLight ? '#171717' : '#F5F5F5';
+  const barColor = isLight ? '#404040' : '#D4D4D4';
+  const pieColors = isLight ? ['#171717', '#737373', '#D4D4D4'] : ['#F5F5F5', '#A3A3A3', '#525252'];
+  const distribution = distributionData.map((item, idx) => ({ ...item, color: pieColors[idx] }));
+  const tooltipStyle = isLight
+    ? { backgroundColor: '#FFFFFF', border: '1px solid #E5E5E5', borderRadius: 8, color: '#171717', fontSize: 12 }
+    : { backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 };
+  const tooltipItemStyle = { color: isLight ? '#171717' : '#F5F5F5' };
+  const tooltipLabelStyle = { color: isLight ? '#737373' : '#A3A3A3' };
   const [currentDate] = useState(() => new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }));
   const [range, setRange] = useState('12 months');
   const [activitySearch, setActivitySearch] = useState('');
@@ -148,10 +162,10 @@ function DashboardPage() {
           <article className="card chart-card">
             <div className="card-header"><div><h4 className="section-title">CKD prediction activity</h4><p className="section-subtitle">Demo prediction sessions over time</p></div><span className="chart-caption">Sample</span></div>
             <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><LineChart data={filteredData} margin={{ top: 14, right: 12, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#292929" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
-              <Tooltip contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} labelStyle={{ color: '#A3A3A3' }} formatter={(value) => [`${value} sessions`, 'Demo predictions']} />
-              <Line type="monotone" dataKey="predictions" name="Demo predictions" stroke="#F5F5F5" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#F5F5F5' }} />
+              <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: tickColor, fontSize: 11 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: tickColor, fontSize: 11 }} />
+              <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(value) => [`${value} sessions`, 'Demo predictions']} />
+              <Line type="monotone" dataKey="predictions" name="Demo predictions" stroke={lineColor} strokeWidth={2} dot={false} activeDot={{ r: 4, fill: lineColor }} />
             </LineChart></ResponsiveContainer></div>
             <div className="chart-legend"><span><i className="legend-dot blue-dot" />Demo predictions</span></div>
           </article>
@@ -161,7 +175,7 @@ function DashboardPage() {
             <div className="distribution-content">
               <div className="distribution-chart"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={distribution} dataKey="value" nameKey="name" innerRadius="64%" outerRadius="84%" paddingAngle={3} stroke="none">
                 {distribution.map((item) => <Cell key={item.name} fill={item.color} />)}
-              </Pie><Tooltip formatter={(value) => [`${value}%`, 'Illustrative share']} contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} /></PieChart></ResponsiveContainer>
+              </Pie><Tooltip formatter={(value) => [`${value}%`, 'Illustrative share']} contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} /></PieChart></ResponsiveContainer>
                 <div className="donut-label"><strong>Demo</strong><span>sample</span></div>
               </div>
               <div className="distribution-legend">{distribution.map((item) => <div key={item.name}><span><i style={{ background: item.color }} />{item.name}</span><strong>{item.value}%</strong></div>)}</div>
@@ -172,11 +186,11 @@ function DashboardPage() {
           <article className="card chart-card chart-wide">
             <div className="card-header"><div><h4 className="section-title">Monthly research queries</h4><p className="section-subtitle">Sample assistant usage trend</p></div><span className="chart-caption">Sample</span></div>
             <div className="chart-area short-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={filteredData} margin={{ top: 14, right: 12, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#292929" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
-              <Tooltip contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} labelStyle={{ color: '#A3A3A3' }} formatter={(value) => [`${value} queries`, 'Demo research queries']} />
-              <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 11, color: '#A3A3A3' }} />
-              <Bar dataKey="queries" name="Demo research queries" fill="#D4D4D4" radius={[4, 4, 0, 0]} maxBarSize={28} />
+              <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: tickColor, fontSize: 11 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: tickColor, fontSize: 11 }} />
+              <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(value) => [`${value} queries`, 'Demo research queries']} />
+              <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 11, color: tickColor }} />
+              <Bar dataKey="queries" name="Demo research queries" fill={barColor} radius={[4, 4, 0, 0]} maxBarSize={28} />
             </BarChart></ResponsiveContainer></div>
           </article>
         </div>
