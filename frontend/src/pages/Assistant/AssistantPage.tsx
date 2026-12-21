@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
   BookOpen, Check, ChevronRight, CircleHelp, Clock, Copy,
-  Eraser, FileText, FlaskConical, Send, ShieldCheck, Sparkles,
+  Eraser, FileText, FlaskConical, Send, ShieldCheck,
 } from 'lucide-react';
 import { DemoBanner, PageHeader } from '../../components/common/PageHeader';
 import { askAssistant } from '../../services/assistant.service';
@@ -135,7 +135,7 @@ function AssistantPage() {
         <section className="card chat-panel">
           <div className="chat-panel-header">
             <div className="chat-brand">
-              <span className="assistant-brand-icon"><Sparkles size={18} /></span>
+              <span className="assistant-brand-icon"><FlaskConical size={16} strokeWidth={1.5} /></span>
               <div>
                 <h3 className="section-title">NephroAI research assistant</h3>
                 <p className="section-subtitle">
@@ -148,15 +148,15 @@ function AssistantPage() {
               onClick={clearConversation}
               disabled={!messages.length && !error}
             >
-              <Eraser size={14} /> Clear conversation
+              <Eraser size={14} strokeWidth={1.5} /> Clear conversation
             </button>
           </div>
 
           <div className="chat-scroll" ref={scrollRef} aria-live="polite">
             {!messages.length && (
               <div className="chat-welcome">
-                <span className="welcome-spark"><Sparkles size={22} /></span>
-                <h2>What are you researching?</h2>
+                <span className="welcome-spark"><FlaskConical size={20} strokeWidth={1.5} /></span>
+                <h2>What are you researching</h2>
                 <p>
                   Ask a CKD research question. The assistant retrieves evidence from indexed
                   medical documents and shows source references for each response.
@@ -169,7 +169,7 @@ function AssistantPage() {
                       onClick={() => { setQuestion(item); void sendQuestion(item); }}
                     >
                       {item}
-                      <ChevronRight size={14} />
+                      <ChevronRight size={14} strokeWidth={1.5} />
                     </button>
                   ))}
                 </div>
@@ -182,7 +182,7 @@ function AssistantPage() {
                 <div key={message.id} className={`chat-message-wrap ${message.role}`}>
                   <div className={`chat-message ${message.role}`}>
                     {message.role === 'assistant' && (
-                      <span className="message-label"><Sparkles size={13} /> NephroAI</span>
+                      <span className="message-label"><FlaskConical size={13} strokeWidth={1.5} /> NephroAI</span>
                     )}
                     <div className="message-body">
                       {message.role === 'assistant' ? (
@@ -258,7 +258,7 @@ function AssistantPage() {
 
             {mutation.isPending && (
               <div className="chat-message assistant loading-answer">
-                <span className="message-label"><Sparkles size={13} /> NephroAI</span>
+                <span className="message-label"><FlaskConical size={13} strokeWidth={1.5} /> NephroAI</span>
                 <div className="typing-indicator">
                   <i /><i /><i /> Searching evidence and preparing a response…
                 </div>

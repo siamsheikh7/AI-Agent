@@ -104,10 +104,10 @@ function PredictionPage() {
   return (
     <div className="page-stack">
       <PageHeader title="CKD prediction" description="Enter available screening parameters to request a model-generated prediction." action={<DemoBanner>Research screening · Not a diagnosis</DemoBanner>} />
-      <div className="notice prediction-notice"><AlertTriangle size={17} /><div><strong>For research and screening support only.</strong> Predictions are not confirmed diagnoses and must not guide care without qualified clinical evaluation. Avoid entering identifiable patient information.</div></div>
+      <div className="notice prediction-notice"><AlertTriangle size={16} strokeWidth={1.5} /><div><strong>For research and screening support only.</strong> Predictions are not confirmed diagnoses and must not guide care without qualified clinical evaluation. Avoid entering identifiable patient information.</div></div>
       <div className="prediction-layout">
         <form className="card prediction-form" onSubmit={(event) => void submit(event)} noValidate>
-          <div className="form-section-title"><div><h3 className="section-title"><span className="section-icon"><Activity size={17} /></span>Screening parameters</h3><p className="section-subtitle">Provide available values. All fields except age are optional.</p></div><button type="button" className="btn btn-ghost" onClick={clearForm}><RotateCcw size={14} /> Reset form</button></div>
+          <div className="form-section-title"><div><h3 className="section-title"><span className="section-icon"><Activity size={16} strokeWidth={1.5} /></span>Screening parameters</h3><p className="section-subtitle">Provide available values. All fields except age are optional.</p></div><button type="button" className="btn btn-ghost" onClick={clearForm}><RotateCcw size={14} strokeWidth={1.5} /> Reset form</button></div>
           <div className="form-section"><h4>Patient parameters</h4><div className="form-grid prediction-fields">
             {numericFields.map((field) => <label className="form-field" key={field.key}><span>{field.label}{field.key === 'age' && <b className="required-mark"> *</b>}</span><div className="input-unit"><input type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step ?? 'any'} required={field.key === 'age'} value={values[field.key] ?? ''} onChange={(event) => { setValues((current) => ({ ...current, [field.key]: event.target.value })); setValidationError(''); }} aria-label={field.label} />{field.unit && <small>{field.unit}</small>}</div></label>)}
           </div></div>
@@ -116,21 +116,21 @@ function PredictionPage() {
           </div></div>
           {validationError && <p className="form-error" role="alert">{validationError}</p>}
           {mutation.isError && <p className="form-error" role="alert">{getApiErrorMessage(mutation.error)}</p>}
-          <div className="form-actions"><span className="required-hint"><b className="required-mark">*</b> Required field</span><button type="submit" className="btn btn-primary predict-button" disabled={mutation.isPending}><Stethoscope size={16} />{mutation.isPending ? 'Running prediction…' : 'Run CKD prediction'}</button></div>
+          <div className="form-actions"><span className="required-hint"><b className="required-mark">*</b> Required field</span><button type="submit" className="btn btn-primary predict-button" disabled={mutation.isPending}><Stethoscope size={16} strokeWidth={1.5} />{mutation.isPending ? 'Running prediction…' : 'Run CKD prediction'}</button></div>
         </form>
 
         <aside className="prediction-aside">
           <section className={`card result-card ${result ? 'has-result' : ''}`}>
-            <div className="result-card-head"><span className="result-icon">{result ? <CheckCircle2 size={19} /> : <Activity size={19} />}</span><span className="chart-caption">{result ? 'MODEL RESULT' : 'RESULT PANEL'}</span></div>
-            {!result ? <div className="result-placeholder"><span className="result-placeholder-icon"><Stethoscope size={23} /></span><h3>{mutation.isPending ? 'Evaluating provided values' : 'Your result will appear here'}</h3><p>{mutation.isPending ? 'The configured CKD model is processing this request.' : 'Complete the required field and submit to view the model response.'}</p>{mutation.isPending && <div className="loading-bar"><i /></div>}</div> :
+            <div className="result-card-head"><span className="result-icon">{result ? <CheckCircle2 size={16} strokeWidth={1.5} /> : <Activity size={16} strokeWidth={1.5} />}</span><span className="chart-caption">{result ? 'Model result' : 'Result panel'}</span></div>
+            {!result ? <div className="result-placeholder"><span className="result-placeholder-icon"><Stethoscope size={20} strokeWidth={1.5} /></span><h3>{mutation.isPending ? 'Evaluating provided values' : 'Result panel'}</h3><p>{mutation.isPending ? 'The configured CKD model is processing this request.' : 'Complete the required field and submit to view the model response.'}</p>{mutation.isPending && <div className="loading-bar"><i /></div>}</div> :
               <div className="result-content"><span className={`result-class ${result.prediction.toLowerCase() === 'ckd' ? 'result-alert' : 'result-normal'}`}>{result.prediction.toUpperCase()}</span><p className="result-title">Model prediction</p>
                 <div className="probability-row"><div><span>CKD probability</span><strong>{(result.ckd_probability * 100).toFixed(1)}%</strong></div><div className="probability-track"><i style={{ width: `${Math.min(100, Math.max(0, result.ckd_probability * 100))}%` }} /></div></div>
                 <div className="probability-row"><div><span>Not-CKD probability</span><strong>{(result.notckd_probability * 100).toFixed(1)}%</strong></div><div className="probability-track neutral"><i style={{ width: `${Math.min(100, Math.max(0, result.notckd_probability * 100))}%` }} /></div></div>
-                <div className="result-disclaimer"><ShieldCheck size={15} />{result.disclaimer}</div>
+                <div className="result-disclaimer"><ShieldCheck size={15} strokeWidth={1.5} />{result.disclaimer}</div>
               </div>}
           </section>
           <section className="card model-info"><h3 className="section-title">About this screening tool</h3><p>This form submits only to the configured backend prediction route. The model output is probabilistic and may be affected by missing or incomplete parameters.</p><div className="model-info-row"><span>Endpoint</span><code>POST /api/v1/prediction/predict</code></div><div className="model-info-row"><span>Mode</span><strong>Research support</strong></div></section>
-          <div className="notice small-notice"><ShieldCheck size={15} /><span>Use only de-identified values. A qualified clinician must interpret all results.</span></div>
+          <div className="notice small-notice"><ShieldCheck size={15} strokeWidth={1.5} /><span>Use only de-identified values. A qualified clinician must interpret all results.</span></div>
         </aside>
       </div>
     </div>

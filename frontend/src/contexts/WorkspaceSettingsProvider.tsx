@@ -3,7 +3,7 @@ import { WorkspaceSettingsContext, type NotificationPreferences } from './worksp
 
 export function WorkspaceSettingsProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState({ name: 'Researcher', email: '' });
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [notifications, setNotifications] = useState<NotificationPreferences>({ research: true, reports: true, product: false });
 
   useEffect(() => {

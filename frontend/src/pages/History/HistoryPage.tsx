@@ -31,7 +31,7 @@ function HistoryPage() {
       <div className="notice prediction-notice"><ShieldCheck size={16} /><span>These records are illustrative demo data. They are not real patient information and do not represent clinical outcomes.</span></div>
       <section className="card history-card">
         <div className="card-header"><div><h3 className="section-title">Prediction records</h3><p className="section-subtitle">Identifiers are synthetic and contain no patient information.</p></div><span className="document-count">{filtered.length} records</span></div>
-        <div className="table-tools history-tools"><label className="table-search"><Search size={15} /><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} placeholder="Search record ID..." aria-label="Search history records" /></label>
+        <div className="table-tools history-tools"><label className="table-search"><Search size={15} strokeWidth={1.5} /><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} placeholder="Search record ID" aria-label="Search history records" /></label>
           <label className="select-with-icon"><Activity size={14} /><select aria-label="Filter prediction result" value={filter} onChange={(event) => { setFilter(event.target.value); setPage(0); }}><option>All results</option><option>CKD indicated</option><option>Not indicated</option><option>Needs review</option></select></label>
           <label className="select-with-icon"><CalendarDays size={14} /><select aria-label="Filter date range" value={range} onChange={(event) => { setRange(event.target.value); setPage(0); }}><option>All time</option><option>Last 7 days</option><option>Last 30 days</option></select></label>
         </div>

@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Activity, ArrowRight, BookOpen, CalendarDays,
-  Check, ChevronLeft, ChevronRight, FileText, FlaskConical, HeartPulse, Search,
-  Send, ShieldCheck, Sparkles, Stethoscope,
+  Check, ChevronLeft, ChevronRight, FileText, FlaskConical, Search,
+  Send, ShieldCheck, Stethoscope,
 } from 'lucide-react';
 import {
   Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart,
@@ -95,7 +95,7 @@ function DashboardPage() {
     {
       ...statsMeta[3],
       value: mlStatus ? (mlStatus === 'ok' ? 'Ready' : mlStatus) : '—',
-      change: healthQuery.isLoading ? 'Checking…' : mlStatus === 'healthy' ? 'Logistic Regression' : 'Check backend',
+      change: healthQuery.isLoading ? 'Checking…' : mlStatus === 'ok' ? 'Logistic Regression' : 'Check backend',
       up: mlStatus === 'ok',
     },
   ];
@@ -117,16 +117,15 @@ function DashboardPage() {
     <div className="page-stack">
       <section className="welcome-panel">
         <div className="welcome-copy">
-          <div className="welcome-eyebrow"><span className="status-live" /> YOUR CKD RESEARCH WORKSPACE</div>
-          <h2>Good morning, Researcher</h2>
-          <p>Explore evidence, review screening predictions, and move your kidney research forward.</p>
+          <div className="welcome-eyebrow"><span className="status-live" /> System overview · Research workspace</div>
+          <h2>CKD Research Workspace</h2>
+          <p>Review KDIGO-grounded evidence, run CKD parameter screening, and inspect indexed medical sources</p>
           <div className="welcome-actions">
-            <Link className="btn btn-primary" to="/prediction"><Stethoscope size={16} /> Start a prediction <ArrowRight size={15} /></Link>
-            <Link className="btn btn-light" to="/assistant"><Sparkles size={16} /> Ask the assistant</Link>
+            <Link className="btn btn-primary" to="/prediction"><Stethoscope size={16} strokeWidth={1.5} /> Start a prediction <ArrowRight size={15} strokeWidth={1.5} /></Link>
+            <Link className="btn btn-light" to="/assistant"><FlaskConical size={16} strokeWidth={1.5} /> Ask the assistant</Link>
           </div>
         </div>
-        <div className="welcome-date"><CalendarDays size={16} /><span>{currentDate}</span></div>
-        <div className="welcome-watermark"><HeartPulse size={124} strokeWidth={1} /></div>
+        <div className="welcome-date"><CalendarDays size={16} strokeWidth={1.5} /><span>{currentDate}</span></div>
       </section>
 
       <div className="demo-row"><DemoBanner>Live system metrics above · Charts &amp; recent activity table below are illustrative demo data</DemoBanner></div>
@@ -147,37 +146,37 @@ function DashboardPage() {
         </div>
         <div className="analytics-grid">
           <article className="card chart-card">
-            <div className="card-header"><div><h4 className="section-title">CKD prediction activity</h4><p className="section-subtitle">Demo prediction sessions over time</p></div><span className="chart-caption">DEMO</span></div>
+            <div className="card-header"><div><h4 className="section-title">CKD prediction activity</h4><p className="section-subtitle">Demo prediction sessions over time</p></div><span className="chart-caption">Sample</span></div>
             <div className="chart-area"><ResponsiveContainer width="100%" height="100%"><LineChart data={filteredData} margin={{ top: 14, right: 12, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#eef2f7" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-              <Tooltip contentStyle={{ border: '1px solid #e2e8f0', borderRadius: 10, fontSize: 12 }} formatter={(value) => [`${value} sessions`, 'Demo predictions']} />
-              <Line type="monotone" dataKey="predictions" name="Demo predictions" stroke="#2563eb" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+              <CartesianGrid stroke="#292929" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
+              <Tooltip contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} labelStyle={{ color: '#A3A3A3' }} formatter={(value) => [`${value} sessions`, 'Demo predictions']} />
+              <Line type="monotone" dataKey="predictions" name="Demo predictions" stroke="#F5F5F5" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#F5F5F5' }} />
             </LineChart></ResponsiveContainer></div>
             <div className="chart-legend"><span><i className="legend-dot blue-dot" />Demo predictions</span></div>
           </article>
 
           <article className="card chart-card">
-            <div className="card-header"><div><h4 className="section-title">Prediction distribution</h4><p className="section-subtitle">Sample categories · Not patient outcomes</p></div><span className="chart-caption">DEMO</span></div>
+            <div className="card-header"><div><h4 className="section-title">Prediction distribution</h4><p className="section-subtitle">Sample categories · Not patient outcomes</p></div><span className="chart-caption">Sample</span></div>
             <div className="distribution-content">
               <div className="distribution-chart"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={distribution} dataKey="value" nameKey="name" innerRadius="64%" outerRadius="84%" paddingAngle={3} stroke="none">
                 {distribution.map((item) => <Cell key={item.name} fill={item.color} />)}
-              </Pie><Tooltip formatter={(value) => [`${value}%`, 'Illustrative share']} contentStyle={{ border: '1px solid #e2e8f0', borderRadius: 10, fontSize: 12 }} /></PieChart></ResponsiveContainer>
+              </Pie><Tooltip formatter={(value) => [`${value}%`, 'Illustrative share']} contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} /></PieChart></ResponsiveContainer>
                 <div className="donut-label"><strong>Demo</strong><span>sample</span></div>
               </div>
               <div className="distribution-legend">{distribution.map((item) => <div key={item.name}><span><i style={{ background: item.color }} />{item.name}</span><strong>{item.value}%</strong></div>)}</div>
             </div>
-            <div className="chart-note"><ShieldCheck size={13} /> Categories are illustrative, not clinical or patient data.</div>
+            <div className="chart-note"><ShieldCheck size={14} strokeWidth={1.5} /> Categories are illustrative, not clinical or patient data.</div>
           </article>
 
           <article className="card chart-card chart-wide">
-            <div className="card-header"><div><h4 className="section-title">Monthly research queries</h4><p className="section-subtitle">Sample assistant usage trend</p></div><span className="chart-caption">DEMO</span></div>
+            <div className="card-header"><div><h4 className="section-title">Monthly research queries</h4><p className="section-subtitle">Sample assistant usage trend</p></div><span className="chart-caption">Sample</span></div>
             <div className="chart-area short-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={filteredData} margin={{ top: 14, right: 12, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#eef2f7" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-              <Tooltip contentStyle={{ border: '1px solid #e2e8f0', borderRadius: 10, fontSize: 12 }} formatter={(value) => [`${value} queries`, 'Demo research queries']} />
-              <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 10 }} />
-              <Bar dataKey="queries" name="Demo research queries" fill="#38bdf8" radius={[4, 4, 0, 0]} maxBarSize={28} />
+              <CartesianGrid stroke="#292929" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#A3A3A3', fontSize: 11 }} />
+              <Tooltip contentStyle={{ backgroundColor: '#151515', border: '1px solid #292929', borderRadius: 8, color: '#F5F5F5', fontSize: 12 }} itemStyle={{ color: '#F5F5F5' }} labelStyle={{ color: '#A3A3A3' }} formatter={(value) => [`${value} queries`, 'Demo research queries']} />
+              <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 11, color: '#A3A3A3' }} />
+              <Bar dataKey="queries" name="Demo research queries" fill="#D4D4D4" radius={[4, 4, 0, 0]} maxBarSize={28} />
             </BarChart></ResponsiveContainer></div>
           </article>
         </div>
@@ -201,14 +200,14 @@ function DashboardPage() {
 
       <section className="dashboard-bottom">
         <article className="card assistant-preview">
-          <div className="assistant-preview-head"><span className="assistant-brand-icon"><Sparkles size={19} /></span><span className="assistant-status">Evidence grounded</span></div>
-          <h3 className="section-title">Your research copilot</h3><p className="section-subtitle preview-description">Ask a CKD research question. Responses are based on retrieved medical evidence and include source references when available.</p>
+          <div className="assistant-preview-head"><span className="assistant-brand-icon"><FlaskConical size={16} strokeWidth={1.5} /></span><span className="assistant-status">Evidence grounded</span></div>
+          <h3 className="section-title">Evidence research assistant</h3><p className="section-subtitle preview-description">Ask a CKD research question. Responses are based on retrieved medical evidence and include source references when available.</p>
           <div className="assistant-preview-form"><input value={question} onChange={(event) => setQuestion(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') goAsk(question); }} placeholder="Ask about CKD guidelines or evidence..." aria-label="Ask the research assistant" /><button className="btn btn-primary send-button" onClick={() => goAsk(question)} aria-label="Send research question"><Send size={15} /></button></div>
           <div className="suggestion-row"><button onClick={() => goAsk('What are the KDIGO criteria for CKD?')}>KDIGO CKD criteria <ArrowRight size={12} /></button><button onClick={() => goAsk('How is albuminuria used in CKD assessment?')}>Albuminuria assessment <ArrowRight size={12} /></button></div>
           <Link className="text-link assistant-link" to="/assistant">Open AI assistant <ArrowRight size={14} /></Link>
         </article>
         <article className="card knowledge-preview">
-          <div className="card-header"><div><span className="knowledge-icon"><BookOpen size={17} /></span><div className="knowledge-title"><h3 className="section-title">Knowledge base</h3><p className="section-subtitle">Indexed ChromaDB reference collection</p></div></div><span className="chart-caption">{statsQuery.data ? 'LIVE' : 'OFFLINE'}</span></div>
+          <div className="card-header"><div><span className="knowledge-icon"><BookOpen size={16} strokeWidth={1.5} /></span><div className="knowledge-title"><h3 className="section-title">Knowledge base</h3><p className="section-subtitle">Indexed ChromaDB reference collection</p></div></div><span className="chart-caption">{statsQuery.data ? 'Live' : 'Offline'}</span></div>
           <div className="knowledge-metrics">
             <div><strong>{liveDocCount !== undefined ? liveDocCount : '—'}</strong><span>Indexed documents</span></div>
             <div><strong>{liveChunkCount !== undefined ? liveChunkCount.toLocaleString() : '—'}</strong><span>Evidence chunks</span></div>
